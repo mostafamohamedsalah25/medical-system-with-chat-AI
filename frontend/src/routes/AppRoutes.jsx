@@ -27,6 +27,7 @@ import PatientProfilePage from "../pages/patient/PatientProfilePage";
 import NotificationsPage from "../pages/common/NotificationsPage";
 import SettingsPage from "../pages/common/SettingsPage";
 import ChatPage from "../pages/common/ChatPage";
+import AiChat from "../features/aiChat/AiChat";
 import MainLayout from "../components/layout/MainLayout";
 
 import DoctorOnboardingPage from "../pages/doctor/DoctorOnboardingPage";
@@ -67,7 +68,7 @@ const AppRoutes = () => {
           <Route path="/patient/doctors/:id" element={<DoctorDetailsPage />} />
           <Route path="/patient/book/:doctorId" element={<BookAppointmentPage />} />
           <Route path="/patient/appointments" element={<MyAppointmentsPage />} />
-          <Route path="/patient/chat" element={<ChatPage />} />
+          <Route path="/patient/chat" element={<AiChat />} />
           <Route path="/patient/profile" element={<PatientProfilePage />} />
         </Route>
 
@@ -82,7 +83,7 @@ const AppRoutes = () => {
             <Route path="/doctor/dashboard" element={<DoctorDashboard />} />
             <Route path="/doctor/schedule" element={<ScheduleManagementPage />} />
             <Route path="/doctor/appointments" element={<DoctorAppointmentsPage />} />
-            <Route path="/doctor/chat" element={<ChatPage />} />
+            <Route path="/doctor/chat" element={<AiChat />} />
             <Route path="/doctor/profile" element={<DoctorProfilePage />} />
           </Route>
         </Route>
@@ -94,6 +95,7 @@ const AppRoutes = () => {
           <Route path="/admin/doctor-approvals" element={<AdminDoctorApprovals />} />
           <Route path="/admin/specialties" element={<AdminSpecialtyPage />} />
           <Route path="/admin/appointments" element={<AllAppointmentsPage />} />
+          <Route path="/admin/chat" element={<AiChat />} />
         </Route>
 
         <Route path="/notifications" element={<NotificationsPage />} />

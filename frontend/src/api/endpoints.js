@@ -82,4 +82,11 @@ export const ENDPOINTS = {
     SEND: (partnerId) => `/chat/${partnerId}`,
     MARK_READ: (partnerId) => `/chat/${partnerId}/read`,
   },
+
+  /* ================= AI CHAT ================= */
+  AI_CHAT: {
+    GENERATE: "/ai-chat",
+    HISTORY: "/ai-chat/history",
+    MESSAGE: (id) => `/ai-chat/message/${id}`,
+  },
 };

@@ -23,7 +23,9 @@ import {
     Settings as SettingsIcon,
     Stethoscope as SpecialityIcon,
     ShieldCheck as ApprovalIcon,
-    PlusSquare as PlusIcon
+    PlusSquare as PlusIcon,
+    Bot as BotIcon,
+    MessageSquare as MessageSquareIcon
 } from "lucide-react";
 
 import { ROLES } from "../../constants/roles";
@@ -45,14 +47,16 @@ const Sidebar = ({ open, toggleDrawer, isMobile }) => {
             { id: "home", icon: <DashboardIcon size={24} />, path: "/patient", label: "Home" },
             { id: "doctors", icon: <PeopleIcon size={24} />, path: "/patient/doctors", label: "Find Doctors" },
             { id: "appointments", icon: <AppointmentsIcon size={24} />, path: "/patient/appointments", label: "My Appointments" },
-            { id: "chat", icon: <MailIcon size={24} />, path: "/patient/chat", label: "Chat" },
+            { id: "ai-chat", icon: <BotIcon size={24} />, path: "/patient/chat", label: "Medical AI" },
+            { id: "messages", icon: <MessageSquareIcon size={24} />, path: "/chat", label: "Messages" },
         ];
 
         const doctorItems = [
             { id: "dashboard", icon: <DashboardIcon size={24} />, path: "/doctor/dashboard", label: "Dashboard" },
             { id: "appointments", icon: <AppointmentsIcon size={24} />, path: "/doctor/appointments", label: "Appointments" },
             { id: "schedule", icon: <CalendarIcon size={24} />, path: "/doctor/schedule", label: "Manage Schedule" },
-            { id: "chat", icon: <MailIcon size={24} />, path: "/doctor/chat", label: "Chat" },
+            { id: "ai-chat", icon: <BotIcon size={24} />, path: "/doctor/chat", label: "Medical AI" },
+            { id: "messages", icon: <MessageSquareIcon size={24} />, path: "/chat", label: "Messages" },
         ];
 
         const adminItems = [
@@ -61,6 +65,8 @@ const Sidebar = ({ open, toggleDrawer, isMobile }) => {
             { id: "users", icon: <PeopleIcon size={24} />, path: "/admin/users", label: "Manage Users" },
             { id: "specialties", icon: <SpecialityIcon size={24} />, path: "/admin/specialties", label: "Manage Specialties" },
             { id: "appointments", icon: <AppointmentsIcon size={24} />, path: "/admin/appointments", label: "All Appointments" },
+            { id: "ai-chat", icon: <BotIcon size={24} />, path: "/admin/chat", label: "Medical AI" },
+            { id: "messages", icon: <MessageSquareIcon size={24} />, path: "/chat", label: "Messages" },
         ];
 
         switch (role) {
@@ -186,7 +192,7 @@ const Sidebar = ({ open, toggleDrawer, isMobile }) => {
                                             transition: "inherit",
                                         }}
                                     >
-                                        {item.id === "chat" ? (
+                                        {item.id === "messages" ? (
                                             <Badge 
                                                 badgeContent={totalUnreadChat} 
                                                 color="error" 
